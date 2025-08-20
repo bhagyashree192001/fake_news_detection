@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Train a Model</h2>
+<form method="post" enctype="multipart/form-data">
+  <label>Upload CSV (columns: <code>text</code>, <code>label</code>)</label>
+  <input type="file" name="file" accept=".csv">
+  <label class="check">
+    <input type="checkbox" name="use_sample"> Or use included sample dataset
+  </label>
+  <button type="submit">Start Training</button>
+</form>
+
+{% if trained %}
+<div class="card">
+  <h3>Training Metrics</h3>
+  <pre>{{ metrics }}</pre>
+</div>
+{% endif %}
+{% endblock %}

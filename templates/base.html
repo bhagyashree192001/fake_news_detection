@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <nav>
+      <div class="container">
+        <a href="{{ url_for('index') }}" class="brand">📰 Fake News Detector</a>
+        <div class="links">
+          <a href="{{ url_for('index') }}">Predict</a>
+          <a href="{{ url_for('train_page') }}">Train</a>
+          <a href="https://scikit-learn.org/stable/" target="_blank" rel="noreferrer">Docs</a>
+        </div>
+      </div>
+    </nav>
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      <div class="container">Built with Flask + scikit-learn</div>
+    </footer>
+  </body>
+</html>

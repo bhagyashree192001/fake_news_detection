@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Predict</h2>
+<form method="post" action="{{ url_for('predict') }}">
+  <textarea name="text" rows="8" placeholder="Paste article text here..." required>{{ text or "" }}</textarea>
+  <button type="submit">Predict</button>
+</form>
+
+{% if result %}
+<div class="card">
+  <h3>Result</h3>
+  <p><b>Label:</b> {{ result.label }}</p>
+  {% if result.confidence is not none %}
+  <p><b>Confidence:</b> {{ "%.2f"|format(result.confidence) }}</p>
+  {% endif %}
+</div>
+{% elif not has_model %}
+<div class="card warn">
+  <p>No model found. Please go to the <a href="{{ url_for('train_page') }}">Train</a> page to create one.</p>
+</div>
+{% endif %}
+{% endblock %}
